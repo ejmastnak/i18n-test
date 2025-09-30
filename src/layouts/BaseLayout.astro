@@ -1,0 +1,30 @@
+---
+import Nav from '@/shared/Nav.astro'
+import { extractLocaleFromRoute  } from '@/i18n/translation.js';
+
+interface Props { title: string, description: string, routeGroupKey: string }
+const { title, description, routeGroupKey } = Astro.props as Props;
+
+const locale = extractLocaleFromRoute(Astro.url.pathname);
+---
+<html lang={locale}>
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+		<title>{title}</title>
+    <script type="module" src="/src/scripts/elements.js"></script>
+	</head>
+
+  <body>
+    <Nav routeGroupKey={routeGroupKey} />
+    <main class="max-w-7xl mx-auto relative">
+      <div class="max-w-5xl px-5 sm:px-8 py-8 sm:py-12 mx-auto">
+        <slot />
+      </div>
+    </main>
+  </body>
+
+</html>

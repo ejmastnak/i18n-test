@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import About from '@/master-pages/about.astro';
+
+const title = "O nas";
+const description = "Stran O nas";
+const routeGroupKey = "about"
+---
+
+<!-- Delegate actual page layout to master -->
+<BaseLayout title={title} description={description} routeGroupKey={routeGroupKey} >
+  <About />
+</BaseLayout>

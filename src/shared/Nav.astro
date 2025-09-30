@@ -1,0 +1,37 @@
+---
+import LocaleSwitcher from "@/components/LocaleSwitcher.astro"
+import I18nLink from '@/components/I18nLink.astro'
+import translations from '@/i18n/translations/nav.js';
+import { extractLocaleFromRoute } from '@/i18n/translation.js';
+
+interface Props {
+  routeGroupKey: string
+}
+const { routeGroupKey } = Astro.props as Props;
+const locale = extractLocaleFromRoute(Astro.url.pathname);
+---
+
+<nav class="sticky relative top-0 bg-white border-b z-20 py-5 px-6">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="flex gap-x-2 items-center">
+
+      <!-- Desktop -->
+      <ul class="hidden md:flex ml-auto flex gap-x-8">
+        <li><I18nLink classes="hover:underline hover:text-blue-600" routeGroupKey="home">{translations.home[locale]}</I18nLink></li>
+        <li><I18nLink classes="hover:underline hover:text-blue-600" routeGroupKey="about">{translations.about[locale]}</I18nLink></li>
+      </ul>
+
+      <LocaleSwitcher routeGroupKey={routeGroupKey} />
+
+      <!-- Mobile (hamburger) -->
+      <!-- <button type="button" class="md:hidden ml-auto" > -->
+      <!--   <Bars3Icon v-show="!mobileMenuShowing" class="text-gray-600 h-[1.75rem] w-[1.75rem] xs:h-[2rem] xs:w-[2rem]" @click="mobileMenuShowing = !mobileMenuShowing" /> -->
+      <!--   <XMarkIcon v-show="mobileMenuShowing" class="text-gray-600 h-[1.75rem] w-[1.75rem] xs:h-[2rem] xs:w-[2rem]" @click="mobileMenuShowing = !mobileMenuShowing" /> -->
+      <!-- </button> -->
+
+    </div>
+
+  </div>
+
+</nav>

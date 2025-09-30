@@ -1,0 +1,54 @@
+---
+interface Props { title: string, description: string, }
+const { title, description, } = Astro.props as Props;
+
+const defaultLocale = import.meta.env.PUBLIC_DEFAULT_LOCALE;
+---
+<html lang={defaultLocale}>
+  <head>
+    <script>
+    let locale = undefined;
+    const supportedLocales = import.meta.env.PUBLIC_SUPPORTED_LOCALES.split(",")
+    const defaultLocale = import.meta.env.PUBLIC_DEFAULT_LOCALE;
+
+    // Try persisted locale from localStorage...
+    const persistedLocale = window.localStorage.getItem("user-locale");
+    if (supportedLocales.includes(persistedLocale)) {
+      locale = persistedLocale;
+    }
+
+    // No persisted locale found...
+    if (!locale) {
+      const browserLocaleRegion = window.navigator.language || window.navigator.userLanguage || defaultLocale
+
+      // e.g. 'en-US' vs 'en'
+      const browserLocale = { locale: browserLocaleRegion, localeNoRegion: browserLocaleRegion.split('-')[0] }
+
+      if (supportedLocales.includes(browserLocale.locale)) {
+        locale = browserLocale.locale;
+      } else if (supportedLocales.includes(browserLocale.localeNoRegion)) {
+        locale = browserLocale.localeNoRegion;
+      } else {
+        locale = defaultLocale;
+      }
+    }
+
+    // Redirect to best-matching locale
+    if (!window.location.pathname.startsWith(`/${locale}/`)) {
+      window.location.replace(`/${locale}${window.location.pathname}`);
+    }
+    </script>
+
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+
+  <body>
+    <slot/>
+  </body>
+
+</html>
