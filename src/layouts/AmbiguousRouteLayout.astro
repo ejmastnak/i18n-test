@@ -1,0 +1,23 @@
+---
+interface Props { locale: string, title: string, description: string, }
+const { locale, title, description, } = Astro.props as Props;
+
+---
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <script src="/src/scripts/redirect.js"></script>
+
+  </head>
+
+  <body>
+    <slot/>
+  </body>
+
+</html>

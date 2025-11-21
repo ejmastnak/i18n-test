@@ -1,3 +1,5 @@
+import { routeGroups } from "@/routes.js";
+
 export function extractLocaleFromRoute(route) {
   const supportedLocales = import.meta.env.PUBLIC_SUPPORTED_LOCALES.split(",");
   const defaultLocale = import.meta.env.PUBLIC_DEFAULT_LOCALE;
@@ -11,11 +13,12 @@ export function extractLocaleFromRoute(route) {
 }
 
 /**
-  Input a route group from routes.js and a locale.
+  Input a route group key (e.g. "home", "about") and a locale.
   Returns the explicit route for that locale and route group.
   End up with something like "/en/about"
 */
-export function getExplicitRoute(routeGroup, locale) {
+export function getExplicitRoute(routeGroupKey, locale) {
+  const routeGroup = routeGroups[routeGroupKey];
   for (const [route, val] of Object.entries(routeGroup)) {
     if (val.type === "explicit" && route.substring(1, 3) === locale) {
       return route;

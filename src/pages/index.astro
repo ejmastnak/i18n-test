@@ -1,21 +1,38 @@
 ---
-import NoScriptLayout from '@/layouts/NoScriptLayout.astro';
-
+import AmbiguousRouteLayout from '@/layouts/AmbiguousRouteLayout.astro';
 import Home from '@/master-pages/home.astro';
+import AmbiguousRouteRedirectOptions from '@/components/AmbiguousRouteRedirectOptions.astro'
+import { getExplicitRoute } from '@/i18n/translation.js';
 
-const locale = import.meta.env.VITE_DEFAULT_LOCALE;
-const title = "Astro";
-const description = "Description";
+const locale = import.meta.env.PUBLIC_DEFAULT_LOCALE;
+const title = "Domov";
+const description = "Glavna stran";
+const routeGroupName = "home";
+
+const supportedLocales = import.meta.env.PUBLIC_SUPPORTED_LOCALES.split(",")
+const supportedLocaleNames = import.meta.env.PUBLIC_SUPPORTED_LOCALE_NAMES.split(",")
+const routes = supportedLocales.map(locale => getExplicitRoute(routeGroupName, locale))
+
 ---
 
-<NoScriptLayout locale={locale} title={title} description={description} >
+<AmbiguousRouteLayout locale={locale} title={title} description={description} >
+
+  <!-- For search engines -->
+  <Home />
+
+  <!-- This is for JS visitors who will be immediately redirected. -->
+  <!-- It hides the meant-for-search-engine page content behind a -->
+  <!-- uniform white page to avoid giving users a flash of content -->
+  <!-- before redirect -->
+  <div class="absolute bg-white inset-0" />
+
+  <!-- This is for non-JS users; it lets them manually choose a -->
+  <!-- preferred language. -->
   <noscript>
-    <div style="padding: 2rem;">
-      <h2 style="font-size: 1.5em; margin-bottom: 0.66em; font-weight: bold;">Enable JavaScript to continue</h2>
-      <p style="max-width: 42rem; line-height: 1.5; color: rgb(31 41 55);">
-        Here is some text.
-      </p>
+    <div class="absolute z-10 p-2 top-0">
+      <AmbiguousRouteRedirectOptions routes={routes} />
     </div>
   </noscript>
 
-</NoScriptLayout>
+
+</AmbiguousRouteLayout>

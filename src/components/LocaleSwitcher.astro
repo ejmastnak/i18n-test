@@ -1,35 +1,68 @@
 ---
-import { routeGroups } from "@/routes.js";
+import { extractLocaleFromRoute, getExplicitRoute } from '@/i18n/translation.js';
+import GlobeAlt from 'astro-heroicons/outline/GlobeAlt.astro';
+import ChevronDown from 'astro-heroicons/outline/ChevronDown.astro';
+
 interface Props { routeGroupKey: string }
 const { routeGroupKey } = Astro.props as Props;
-import { extractLocaleFromRoute, getExplicitRoute } from '@/i18n/translation.js';
 
 // Construct { "en": "en/about", "sl": "sl/o-nas", }
 const supportedLocales = import.meta.env.PUBLIC_SUPPORTED_LOCALES.split(",")
+const supportedLocaleNames = import.meta.env.PUBLIC_SUPPORTED_LOCALE_NAMES.split(",")
 const routes = Object.fromEntries(
-  supportedLocales.map(locale => [locale, getExplicitRoute(routeGroups[routeGroupKey], locale)])
+  supportedLocales.map(locale => [locale, getExplicitRoute(routeGroupKey, locale)])
 );
 
 const currentLocale = extractLocaleFromRoute(Astro.url.pathname);
 ---
 
-<ul class="flex gap-x-2" data-locale-switcher>
-  {Object.entries(routes).map(([locale, route]) => (
-  <li>
-    <button
-      id={`locale-switcher-button-${locale}`}
-      type="button"
-      class="text-blue-500 hover:underline hover:text-blue-500"
-      data-locale={locale}
-      data-route={route}
-      data-current={locale === currentLocale}
-      aria-current={locale === currentLocale ? "true" : undefined}
-    >
-      {locale}
+<!-- Fallback if JS is not supported: plain links to explicit-route page  -->
+<noscript>
+  <ul id="locale-switcher-fallback" class="flex gap-x-2" data-locale-switcher>
+    {Object.entries(routes).map(([locale, route]) => (
+    <li>
+      <a href={route} class={`text-blue-500 hover:underline hover:text-blue-500 ${(locale === currentLocale) ? "font-semibold" : ""}`}>{locale}</a>
+    </li>
+    ))}
+  </ul>
+</noscript>
+
+<div id="locale-switcher-js" class="js-only">
+  <el-dropdown class="inline-block">
+    <button class="inline-flex items-center justify-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 dark:bg-white/10 dark:text-white dark:shadow-none dark:ring-white/5 dark:hover:bg-white/20">
+      <div class="inline-flex items-center gap-x-1 rounded-l-md text-white">
+        <GlobeAlt class="-ml-0.5 size-5 text-gray-600" />
+        <p class="text-sm font-semibold text-gray-700 w-4">{currentLocale}</p>
+      </div>
+      <span class="sr-only">Change language</span>
+      <ChevronDown class="size-5 translate-y-px" aria-hidden="true" />
     </button>
-  </li>
-  ))}
-</ul>
+
+    <el-menu anchor="bottom end" popover class="m-0 w-40 origin-top-right rounded-md bg-white p-0 shadow-lg outline outline-1 outline-black/5 transition [--anchor-gap:theme(spacing.2)] [transition-behavior:allow-discrete] data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in dark:bg-gray-800 dark:shadow-none dark:-outline-offset-1 dark:outline-white/10">
+      <div class="py-1">
+        <ul class="flex flex-col divide-y divide-gray-200" data-locale-switcher>
+          {Object.entries(routes).map(([locale, route], idx) => (
+          <li>
+            <button
+              id={`locale-switcher-button-${locale}`}
+              type="button"
+              class={`flex w-full justify-between hover:underline px-4 py-4 ${locale === currentLocale ? 'bg-gray-50 font-semibold' : ""}`}
+              data-locale={locale}
+              data-route={route}
+              data-current={locale === currentLocale}
+              aria-current={locale === currentLocale ? "true" : undefined}
+            >
+              { supportedLocaleNames[idx] }
+            </button>
+          </li>
+          ))}
+        </ul>
+
+      </div>
+    </el-menu>
+  </el-dropdown>
+</div>
+
 
 <script>
 document.querySelector("ul[data-locale-switcher]")?.addEventListener("click", (e) => {

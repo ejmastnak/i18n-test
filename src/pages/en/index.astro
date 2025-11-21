@@ -2,12 +2,13 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Home from '@/master-pages/home.astro';
 
+const locale = "en";
 const title = "Home";
 const description = "This is the Home page.";
-const routeGroupKey = "home"
+const routeGroupKey = "home";
 ---
 
 <!-- Delegate actual page layout to master -->
-<BaseLayout title={title} description={description} routeGroupKey={routeGroupKey} >
+<BaseLayout locale={locale} title={title} description={description} routeGroupKey={routeGroupKey} >
   <Home />
 </BaseLayout>

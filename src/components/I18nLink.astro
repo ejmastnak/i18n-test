@@ -1,15 +1,14 @@
 ---
-import { routeGroups } from "@/routes.js";
 import { extractLocaleFromRoute, getExplicitRoute } from "@/i18n/translation.js";
 
 interface Props {
-  routeGroupKey: string,
+  routeGroupName: string,
   classes?: string
 };
-const { routeGroupKey, classes } = Astro.props as Props;
+const { routeGroupName, classes } = Astro.props as Props;
 
 const locale = extractLocaleFromRoute(Astro.url.pathname);
-const route = getExplicitRoute(routeGroups[routeGroupKey], locale);
+const route = getExplicitRoute(routeGroupName, locale);
 ---
 
 <a href={route} class={classes ?? ""}>
