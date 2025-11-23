@@ -6,7 +6,7 @@ import {
   notFound,
 } from "astro:i18n";
 import { routes } from "@/routes";
-import { normalizeRoute } from "@/i18n/translation";
+import { normalizeRoute } from "@/lib/routes.js";
 
 export const onRequest = defineMiddleware((ctx, next) => {
   const pathname = normalizeRoute(ctx.url.pathname);

@@ -1,5 +1,5 @@
 import { routes } from "@/routes";
-import { normalizeRoute } from "@/i18n/translation";
+import { normalizeRoute } from "@/lib/routes.js";
 import { LOCALES, DEFAULT_LOCALE, } from "@/i18n/config"
 
 let locale = undefined;
