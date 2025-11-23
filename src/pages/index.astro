@@ -1,35 +1,13 @@
 ---
 import AmbiguousRouteLayout from '@/layouts/AmbiguousRouteLayout.astro';
 import Home from '@/master-pages/home.astro';
-import AmbiguousRouteRedirectOptions from '@/components/AmbiguousRouteRedirectOptions.astro'
-import { getExplicitRoute } from '@/i18n/translation.js';
-
-import { DEFAULT_LOCALE, } from "@/i18n/config"
+import AmbiguousRouteBoilerplate from '@/components/AmbiguousRouteBoilerplate.astro'
 
 const title = "Domov";
 const description = "Glavna stran";
-const routeGroupName = "home";
-
 ---
 
-<AmbiguousRouteLayout locale={DEFAULT_LOCALE} title={title} description={description} >
-
-  <!-- For search engines -->
+<AmbiguousRouteLayout title={title} description={description} >
   <Home />
-
-  <!-- This is for JS visitors who will be immediately redirected. -->
-  <!-- It hides the meant-for-search-engine page content behind a -->
-  <!-- uniform white page to avoid giving users a flash of content -->
-  <!-- before redirect -->
-  <div class="absolute bg-white inset-0" />
-
-  <!-- This is for non-JS users; it lets them manually choose a -->
-  <!-- preferred language. -->
-  <noscript>
-    <div class="absolute z-10 p-2 top-0">
-      <AmbiguousRouteRedirectOptions />
-    </div>
-  </noscript>
-
-
+  <AmbiguousRouteBoilerplate />
 </AmbiguousRouteLayout>

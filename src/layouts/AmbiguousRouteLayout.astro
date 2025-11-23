@@ -1,8 +1,9 @@
 ---
 import "@/assets/css/tailwind.css";
+import { DEFAULT_LOCALE, } from "@/i18n/config"
 
-interface Props { locale: string, title: string, description: string, }
-const { locale, title, description, } = Astro.props as Props;
+interface Props { locale?: string, title: string, description: string, }
+const { locale = DEFAULT_LOCALE, title, description, } = Astro.props as Props;
 
 ---
 <html lang={locale}>

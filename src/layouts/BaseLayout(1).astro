@@ -1,0 +1,43 @@
+---
+import "@/assets/css/tailwind.css";
+import Nav from '@/shared/Nav.astro'
+
+interface Props { locale: string, title: string, description: string, }
+const { locale, title, description, } = Astro.props as Props;
+---
+<html lang={locale} class="no-js">
+  <head>
+
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <script src="/src/scripts/elements.js"></script>
+
+    <script>
+    document.documentElement.classList.replace('no-js', 'js');
+    </script>
+
+    {import.meta.env.PROD && (
+    <style is:global>
+    .no-js .js-only { display: none; }
+    </style>
+    )}
+
+  </head>
+
+  <body>
+
+    <Nav />
+
+    <main class="max-w-7xl mx-auto relative">
+      <div class="max-w-5xl px-5 sm:px-8 py-8 sm:py-12 mx-auto">
+        <slot />
+      </div>
+    </main>
+  </body>
+
+</html>

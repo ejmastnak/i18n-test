@@ -1,5 +1,5 @@
 ---
-import { extractLocaleFromRoute, getExplicitRoute } from "@/i18n/translation.js";
+import { extractLocaleFromRoute, getExplicitRoute, normalizeRoute } from "@/i18n/translation.js";
 
 interface Props {
   routeGroupName: string,
@@ -8,7 +8,7 @@ const { routeGroupName, } = Astro.props as Props;
 
 const locale = extractLocaleFromRoute(Astro.url.pathname);
 const route = getExplicitRoute(routeGroupName, locale);
-const currentRoute = Astro.url.pathname;
+const currentRoute = normalizeRoute(Astro.url.pathname);
 
 let classes = "hover:underline hover:text-blue-600"
 if (route === currentRoute) classes += " font-medium";

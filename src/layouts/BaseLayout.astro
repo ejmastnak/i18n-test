@@ -1,10 +1,13 @@
 ---
 import "@/assets/css/tailwind.css";
 import Nav from '@/shared/Nav.astro'
+import Redirect from '@/shared/Redirect.astro'
+import { DEFAULT_LOCALE, } from "@/i18n/config"
 
-interface Props { locale: string, title: string, description: string, }
-const { locale, title, description, } = Astro.props as Props;
+interface Props { locale?: string, title: string, description: string, ambiguousLocale?: boolean }
+const { locale = DEFAULT_LOCALE, title, description, ambiguousLocale = false } = Astro.props as Props;
 ---
+
 <html lang={locale} class="no-js">
   <head>
 
@@ -14,6 +17,8 @@ const { locale, title, description, } = Astro.props as Props;
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <title>{title}</title>
+
+    <!-- { ambiguousLocale && <Redirect /> } -->
 
     <script src="/src/scripts/elements.js"></script>
 

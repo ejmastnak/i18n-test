@@ -1,4 +1,5 @@
 import { routes } from "@/routes";
+import { normalizeRoute } from "@/i18n/translation";
 import { LOCALES, DEFAULT_LOCALE, } from "@/i18n/config"
 
 let locale = undefined;
@@ -26,8 +27,9 @@ if (!locale) {
 }
 
 // Find and redirect to explicit version of the current ambiguous route
-if (window.location.pathname in routes) {
-  const route = routes[window.location.pathname]
+const normalized = normalizeRoute(window.location.pathname);
+if (normalized in routes) {
+  const route = routes[normalized]
   if (locale in route.canonical) {
     window.location.replace(route.canonical[locale]);
   }

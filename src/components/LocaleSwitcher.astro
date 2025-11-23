@@ -1,15 +1,13 @@
 ---
-import { extractLocaleFromRoute, getExplicitRoute } from '@/i18n/translation.js';
+import { extractLocaleFromRoute, getExplicitRoute, routeToGroupName } from '@/i18n/translation.js';
 import { LOCALES, LOCALE_NAMES, } from "@/i18n/config"
 
 import GlobeAlt from 'astro-heroicons/outline/GlobeAlt.astro';
 import ChevronDown from 'astro-heroicons/outline/ChevronDown.astro';
 
-import { routesToGroups, } from "@/routes";
-
 // Construct { "en": "en/about", "sl": "sl/o-nas", }
 const routes = Object.fromEntries(
-  LOCALES.map(locale => [locale, getExplicitRoute(routesToGroups[Astro.url.pathname], locale)])
+  LOCALES.map(locale => [locale, getExplicitRoute(routeToGroupName(Astro.url.pathname), locale)])
 );
 
 const currentLocale = extractLocaleFromRoute(Astro.url.pathname);
@@ -73,4 +71,3 @@ document.querySelector("ul[data-locale-switcher]")?.addEventListener("click", (e
   }
 });
 </script>
-
