@@ -5,10 +5,10 @@ import About from '@/master-pages/about.astro';
 const locale = "en";
 const title = "About";
 const description = "This is the About page.";
-const routeGroupKey = "about"
+const routeGroupName = "about"
 ---
 
 <!-- Delegate actual page layout to master -->
-<BaseLayout locale={locale} title={title} description={description} routeGroupKey={routeGroupKey} >
+<BaseLayout locale={locale} title={title} description={description} routeGroupName={routeGroupName} >
   <About />
 </BaseLayout>

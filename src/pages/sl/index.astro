@@ -5,10 +5,10 @@ import Home from '@/master-pages/home.astro';
 const locale = "sl";
 const title = "Domov";
 const description = "Glavna stran";
-const routeGroupKey = "home"
+const routeGroupName = "home"
 ---
 
 <!-- Delegate actual page layout to master -->
-<BaseLayout locale={locale} title={title} description={description} routeGroupKey={routeGroupKey} >
+<BaseLayout locale={locale} title={title} description={description} routeGroupName={routeGroupName} >
   <Home />
 </BaseLayout>

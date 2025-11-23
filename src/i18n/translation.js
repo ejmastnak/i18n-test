@@ -16,8 +16,8 @@ export function extractLocaleFromRoute(route) {
   Returns the explicit route for that locale and route group.
   End up with something like "/en/about"
 */
-export function getExplicitRoute(routeGroupKey, locale) {
-  const routeGroup = routeGroups[routeGroupKey];
+export function getExplicitRoute(routeGroupName, locale) {
+  const routeGroup = routeGroups[routeGroupName];
   for (const [route, val] of Object.entries(routeGroup)) {
     if (val.type === "explicit" && route.substring(1, 3) === locale) {
       return route;
