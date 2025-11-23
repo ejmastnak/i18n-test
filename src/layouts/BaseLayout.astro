@@ -18,7 +18,7 @@ const { locale = DEFAULT_LOCALE, title, description, ambiguousLocale = false } =
     <meta name="description" content={description} />
     <title>{title}</title>
 
-    <!-- { ambiguousLocale && <Redirect /> } -->
+    { ambiguousLocale && <Redirect /> }
 
     <script src="/src/scripts/elements.js"></script>
 
@@ -36,7 +36,7 @@ const { locale = DEFAULT_LOCALE, title, description, ambiguousLocale = false } =
 
   <body>
 
-    <Nav />
+    { !ambiguousLocale && <Nav />}
 
     <main class="max-w-7xl mx-auto relative">
       <div class="max-w-5xl px-5 sm:px-8 py-8 sm:py-12 mx-auto">

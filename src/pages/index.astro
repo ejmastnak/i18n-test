@@ -1,5 +1,5 @@
 ---
-import AmbiguousRouteLayout from '@/layouts/AmbiguousRouteLayout.astro';
+import BaseLayout from "@/layouts/BaseLayout.astro";
 import Home from '@/master-pages/home.astro';
 import AmbiguousRouteBoilerplate from '@/components/AmbiguousRouteBoilerplate.astro'
 
@@ -7,7 +7,7 @@ const title = "Domov";
 const description = "Glavna stran";
 ---
 
-<AmbiguousRouteLayout title={title} description={description} >
+<BaseLayout title={title} description={description} ambiguousLocale={true} >
   <Home />
   <AmbiguousRouteBoilerplate />
-</AmbiguousRouteLayout>
+</BaseLayout>
