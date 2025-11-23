@@ -13,8 +13,6 @@ export const onRequest = defineMiddleware((ctx, next) => {
   // Trim trailing slash, if present, except for home route
   if (pathname != "/") pathname = pathname.replace(/\/$/, "");
 
-  if (pathname == "/test") return next();
-
   if (pathname in routes) {
     const route = routes[pathname];
     if (route.type == 'explicit') {
