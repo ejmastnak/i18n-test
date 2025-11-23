@@ -6,10 +6,6 @@ import Bars3 from 'astro-heroicons/outline/Bars3.astro';
 import XMark from 'astro-heroicons/outline/XMark.astro';
 import { extractLocaleFromRoute } from '@/i18n/translation.js';
 
-interface Props {
-  routeGroupName: string
-}
-const { routeGroupName } = Astro.props as Props;
 const locale = extractLocaleFromRoute(Astro.url.pathname);
 ---
 
@@ -42,7 +38,7 @@ observer.observe(menu, { attributes: true });
         <li><I18nNavLink routeGroupName="about">{translations.about[locale]}</I18nNavLink></li>
       </ul>
 
-      <LocaleSwitcher routeGroupName={routeGroupName} />
+      <LocaleSwitcher />
 
       <!-- Mobile menu -->
       <el-dropdown class="inline-block sm:hidden">

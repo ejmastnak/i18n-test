@@ -12,7 +12,16 @@ const routeGroups = {
   },
 }
 
+// Maps routes directly to their route object
+// E.g. maps "/sl": { type: "explicit", },
 const routes = Object.assign({}, ...Object.values(routeGroups));
 
-export { routeGroups, routes };
+// E.g. routes to their parent route group name
+// E.g. mapes "/sl": "home"
+const routesToGroups = Object.fromEntries(
+  Object.entries(routeGroups).flatMap(([groupName, groupRoutes]) =>
+    Object.keys(groupRoutes).map((route) => [route, groupName])
+  )
+);
 
+export { routeGroups, routes, routesToGroups };

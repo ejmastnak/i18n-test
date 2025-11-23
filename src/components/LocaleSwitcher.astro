@@ -5,12 +5,11 @@ import { LOCALES, LOCALE_NAMES, } from "@/i18n/config"
 import GlobeAlt from 'astro-heroicons/outline/GlobeAlt.astro';
 import ChevronDown from 'astro-heroicons/outline/ChevronDown.astro';
 
-interface Props { routeGroupName: string }
-const { routeGroupName } = Astro.props as Props;
+import { routesToGroups, } from "@/routes";
 
 // Construct { "en": "en/about", "sl": "sl/o-nas", }
 const routes = Object.fromEntries(
-  LOCALES.map(locale => [locale, getExplicitRoute(routeGroupName, locale)])
+  LOCALES.map(locale => [locale, getExplicitRoute(routesToGroups[Astro.url.pathname], locale)])
 );
 
 const currentLocale = extractLocaleFromRoute(Astro.url.pathname);
