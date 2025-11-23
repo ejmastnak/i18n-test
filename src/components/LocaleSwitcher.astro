@@ -1,5 +1,7 @@
 ---
 import { extractLocaleFromRoute, getExplicitRoute } from '@/i18n/translation.js';
+import { LOCALES, LOCALE_NAMES, } from "@/i18n/config"
+
 import GlobeAlt from 'astro-heroicons/outline/GlobeAlt.astro';
 import ChevronDown from 'astro-heroicons/outline/ChevronDown.astro';
 
@@ -7,10 +9,8 @@ interface Props { routeGroupKey: string }
 const { routeGroupKey } = Astro.props as Props;
 
 // Construct { "en": "en/about", "sl": "sl/o-nas", }
-const supportedLocales = import.meta.env.PUBLIC_SUPPORTED_LOCALES.split(",")
-const supportedLocaleNames = import.meta.env.PUBLIC_SUPPORTED_LOCALE_NAMES.split(",")
 const routes = Object.fromEntries(
-  supportedLocales.map(locale => [locale, getExplicitRoute(routeGroupKey, locale)])
+  LOCALES.map(locale => [locale, getExplicitRoute(routeGroupKey, locale)])
 );
 
 const currentLocale = extractLocaleFromRoute(Astro.url.pathname);
@@ -41,7 +41,7 @@ const currentLocale = extractLocaleFromRoute(Astro.url.pathname);
     <el-menu anchor="bottom end" popover class="m-0 w-40 origin-top-right rounded-md bg-white p-0 shadow-lg outline outline-1 outline-black/5 transition [--anchor-gap:theme(spacing.2)] [transition-behavior:allow-discrete] data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in dark:bg-gray-800 dark:shadow-none dark:-outline-offset-1 dark:outline-white/10">
       <div class="py-1">
         <ul class="flex flex-col divide-y divide-gray-200" data-locale-switcher>
-          {Object.entries(routes).map(([locale, route], idx) => (
+          {Object.entries(routes).map(([locale, route]) => (
           <li>
             <button
               id={`locale-switcher-button-${locale}`}
@@ -52,7 +52,7 @@ const currentLocale = extractLocaleFromRoute(Astro.url.pathname);
               data-current={locale === currentLocale}
               aria-current={locale === currentLocale ? "true" : undefined}
             >
-              { supportedLocaleNames[idx] }
+              { LOCALE_NAMES[locale] }
             </button>
           </li>
           ))}

@@ -1,15 +1,14 @@
-import { routeGroups } from "@/routes.js";
+import { routeGroups, routes } from "@/routes.js";
+import { LOCALES, DEFAULT_LOCALE, } from "@/i18n/config"
 
 export function extractLocaleFromRoute(route) {
-  const supportedLocales = import.meta.env.PUBLIC_SUPPORTED_LOCALES.split(",");
-  const defaultLocale = import.meta.env.PUBLIC_DEFAULT_LOCALE;
   if (route.length >= 3) {
     const maybeLocale = route.substring(1, 3);
-    if (supportedLocales.includes(maybeLocale)) {
+    if (LOCALES.includes(maybeLocale)) {
       return maybeLocale;
     }
   }
-  return defaultLocale;
+  return DEFAULT_LOCALE;
 }
 
 /**

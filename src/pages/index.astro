@@ -4,18 +4,15 @@ import Home from '@/master-pages/home.astro';
 import AmbiguousRouteRedirectOptions from '@/components/AmbiguousRouteRedirectOptions.astro'
 import { getExplicitRoute } from '@/i18n/translation.js';
 
-const locale = import.meta.env.PUBLIC_DEFAULT_LOCALE;
+import { DEFAULT_LOCALE, } from "@/i18n/config"
+
 const title = "Domov";
 const description = "Glavna stran";
 const routeGroupName = "home";
 
-const supportedLocales = import.meta.env.PUBLIC_SUPPORTED_LOCALES.split(",")
-const supportedLocaleNames = import.meta.env.PUBLIC_SUPPORTED_LOCALE_NAMES.split(",")
-const routes = supportedLocales.map(locale => getExplicitRoute(routeGroupName, locale))
-
 ---
 
-<AmbiguousRouteLayout locale={locale} title={title} description={description} >
+<AmbiguousRouteLayout locale={DEFAULT_LOCALE} title={title} description={description} >
 
   <!-- For search engines -->
   <Home />
@@ -30,7 +27,7 @@ const routes = supportedLocales.map(locale => getExplicitRoute(routeGroupName, l
   <!-- preferred language. -->
   <noscript>
     <div class="absolute z-10 p-2 top-0">
-      <AmbiguousRouteRedirectOptions routes={routes} />
+      <AmbiguousRouteRedirectOptions />
     </div>
   </noscript>
 

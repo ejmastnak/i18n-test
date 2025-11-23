@@ -1,6 +1,6 @@
 const routeGroups = {
   home: {
-    "/": { type: "ambiguous" },
+    "/": { type: "ambiguous", canonical: { "en": "/en", "sl": "/sl" } },
     "/en": { type: "explicit", },
     "/sl": { type: "explicit", },
   },
