@@ -1,14 +1,9 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Home from '@/master-pages/home.astro';
-
-const locale = "sl";
-const title = "Domov";
-const description = "Glavna stran";
-const routeGroupName = "home"
+import translations from '@/i18n/translations/index.js';
 ---
 
-<!-- Delegate actual page layout to master -->
-<BaseLayout locale={locale} title={title} description={description} routeGroupName={routeGroupName} >
+<BaseLayout locale="sl" head={translations.head} >
   <Home />
 </BaseLayout>

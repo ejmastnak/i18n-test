@@ -1,10 +1,10 @@
 ---
 import LocaleSwitcher from "@/components/LocaleSwitcher.astro"
 import I18nNavLink from '@/components/I18nNavLink.astro'
-import translations from '@/i18n/translations/nav.js';
 import Bars3 from 'astro-heroicons/outline/Bars3.astro';
 import XMark from 'astro-heroicons/outline/XMark.astro';
 import { extractLocaleFromRoute } from '@/lib/routes.js';
+import translations from '@/i18n/translations/shared/nav.js';
 
 const locale = extractLocaleFromRoute(Astro.url.pathname);
 ---
