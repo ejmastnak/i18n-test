@@ -1,5 +1,5 @@
 export default {
-  home: {
+  index: {
     en: "Home",
     sl: "Glavna stran",
   },

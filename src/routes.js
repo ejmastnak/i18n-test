@@ -1,5 +1,5 @@
 const routeGroups = {
-  home: {
+  index: {
     "/": { type: "ambiguous", canonical: { "en": "/en", "sl": "/sl" } },
     "/en": { type: "explicit", locale: "en", },
     "/sl": { type: "explicit", locale: "sl", },
@@ -22,7 +22,7 @@ const routeGroups = {
 const routes = Object.assign({}, ...Object.values(routeGroups));
 
 // E.g. routes to their parent route group name
-// E.g. mapes "/sl": "home"
+// E.g. maps "/sl": "index"
 const routesToGroups = Object.fromEntries(
   Object.entries(routeGroups).flatMap(([groupName, groupRoutes]) =>
     Object.keys(groupRoutes).map((route) => [route, groupName])
