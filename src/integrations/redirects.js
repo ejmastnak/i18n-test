@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url";
 import { routeGroups } from "../routes.js";
 
 function normalizePathname(pathname) {
-  if (pathname === "/") return "/";
-  return pathname.endsWith("/") ? pathname : `${pathname}/`;
+  if (pathname === "/" || pathname === "/index.html") return "/";
+  return pathname.replace(/\.html$/, "").replace(/\/$/, "");
 }
 
 function generateRedirects(routeGroups) {
@@ -17,8 +17,8 @@ function generateRedirects(routeGroups) {
 
       redirects.push(
         // Once with trailing slash source, once without
-        `${normalizePathname(pathname)} ${normalizePathname(meta.canonical)} 301`,
-        `${pathname} ${normalizePathname(meta.canonical)} 301`,
+        `${normalizePathname(pathname)} ${normalizePathname(meta.canonical)} 308`,
+        `${normalizePathname(pathname)}/ ${normalizePathname(meta.canonical)} 308`,
       );
     }
   }

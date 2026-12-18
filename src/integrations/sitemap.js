@@ -15,8 +15,8 @@ function escapeXml(value) {
 }
 
 function normalizePathname(pathname) {
-  if (pathname === "/") return "/";
-  return pathname.endsWith("/") ? pathname : `${pathname}/`;
+  if (pathname === "/" || pathname === "/index.html") return "/";
+  return pathname.replace(/\.html$/, "").replace(/\/$/, "");
 }
 
 function absoluteUrl(site, pathname) {

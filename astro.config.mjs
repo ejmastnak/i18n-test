@@ -20,7 +20,11 @@ export default defineConfig({
       },
     },
   },
-  site: "https://i18n-mwe.ejmastnak.com",
+  site: "https://example.com",
+  trailingSlash: 'never',
+  build: {
+    format: 'file'
+  },
   integrations: [
     sitemap(),
     redirects(),

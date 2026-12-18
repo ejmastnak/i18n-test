@@ -2,10 +2,13 @@
 import "@/assets/css/tailwind.css";
 import Nav from '@/shared/Nav.astro'
 import Redirect from '@/shared/Redirect.astro'
+import { normalizeRoute } from "@/lib/routes.js";
 import { DEFAULT_LOCALE, } from "@/i18n/config"
 
 interface Props { locale?: string, title: string, description: string, ambiguousLocale?: boolean }
 const { locale = DEFAULT_LOCALE, title, description, ambiguousLocale = false } = Astro.props as Props;
+
+const canonicalURL = new URL(normalizeRoute(Astro.url.pathname), Astro.site);
 ---
 
 <html lang={locale} class="no-js">
@@ -13,6 +16,7 @@ const { locale = DEFAULT_LOCALE, title, description, ambiguousLocale = false } =
 
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL.href} />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />

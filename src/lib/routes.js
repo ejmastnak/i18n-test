@@ -67,10 +67,17 @@ export function getExplicitRoute(routeGroupName, locale) {
 }
 
 /**
-  Used to normalize Astro pathnames
-*/
+ * Normalizes Astro pathnames for route matching.
+ *
+ * Removes the ".html" suffix produced by Astro when using
+ * build.format = "file".
+ *
+ * Treats "/index.html" as the root pathname ("/").
+ * Does not otherwise modify trailing slashes.
+ */
 export function normalizeRoute(pathname) {
-  return (pathname != "/") ? pathname.replace(/\/$/, "") : pathname;
+  if (pathname === "/index.html") return "/";
+  return pathname.replace(/\.html$/, "");
 }
 
 /**
