@@ -157,7 +157,10 @@ function generateSitemap(site, routeGroups, locales) {
   const urls = [];
 
   for (const group of Object.values(routeGroups)) {
-    const entries = Object.entries(group);
+
+    const entries = Object.entries(group).filter(
+      ([, meta]) => meta.excludeFromSitemap !== true
+    );
 
     const explicit = entries.filter(
       ([, meta]) => meta.type === "explicit"

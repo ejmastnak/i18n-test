@@ -16,9 +16,9 @@ const routeGroups = {
     "/sl/qr": { type: "explicit", locale: "sl", },
   },
   404: {
-    "/404": { type: "ambiguous", canonical: { "en": "/en/404", "sl": "/sl/404" } },
-    "/en/404": { type: "explicit", locale: "en", },
-    "/sl/404": { type: "explicit", locale: "sl", },
+    "/404": { type: "ambiguous", canonical: { "en": "/en/404", "sl": "/sl/404" }, excludeFromSitemap: true, },
+    "/en/404": { type: "explicit", locale: "en", excludeFromSitemap: true, },
+    "/sl/404": { type: "explicit", locale: "sl", excludeFromSitemap: true, },
   },
 }
 
