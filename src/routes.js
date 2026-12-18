@@ -15,6 +15,11 @@ const routeGroups = {
     "/en/qr": { type: "explicit", locale: "en", },
     "/sl/qr": { type: "explicit", locale: "sl", },
   },
+  404: {
+    "/404": { type: "ambiguous", canonical: { "en": "/en/404", "sl": "/sl/404" } },
+    "/en/404": { type: "explicit", locale: "en", },
+    "/sl/404": { type: "explicit", locale: "sl", },
+  },
 }
 
 // Maps routes directly to their route object

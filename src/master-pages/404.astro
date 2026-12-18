@@ -1,0 +1,16 @@
+---
+import I18nLink from '@/components/I18nLink.astro'
+import translations from '@/i18n/translations/404.js';
+import { extractLocaleFromRoute  } from '@/lib/routes.js';
+
+const locale = extractLocaleFromRoute(Astro.url.pathname);
+---
+
+<h1 class="text-5xl">{translations.h1[locale]}</h1>
+
+<div class="mt-8">
+  <p>{translations.description[locale]}</p>
+  <I18nLink className="mt-3 block text-blue-500 hover:text-blue-600 hover:underline" routeGroupName="index">
+    {translations.link[locale]}
+  </I18nLink>
+</div>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { DEFAULT_LOCALE, } from "@/i18n/config"
+import translations from '@/i18n/translations/404.js';
+---
+
+<BaseLayout locale={DEFAULT_LOCALE} head={translations.head} ambiguousLocale={true} >
+  <noscript>
+    <!-- This page includes all locales since locale can't be guessed from the ambiguous route -->
+    <h1 class="text-2xl">404</h1>
+
+    <div class="mt-5 space-y-1">
+      {Object.keys(translations.description).map((locale) => (
+      <p>{translations.description[locale]}</p>
+      ))}
+    </div>
+
+    <!-- Note the "trick" where the locale is used to generate the link back to the localized home page -->
+    <div class="mt-5 space-y-1">
+      {Object.keys(translations.link).map((locale) => (
+        <a href={`/${locale}`} class="mt-5 block text-blue-500 hover:underline hover:text-blue-600">
+          {translations.link[locale]}
+        </a>
+      ))}
+    </div>
+    
+  </noscript>
+</BaseLayout>

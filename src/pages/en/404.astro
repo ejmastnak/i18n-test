@@ -1,0 +1,9 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Page404 from '@/master-pages/404.astro';
+import translations from '@/i18n/translations/404.js';
+---
+
+<BaseLayout locale="en" head={translations.head} >
+  <Page404 />
+</BaseLayout>
