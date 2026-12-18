@@ -1,0 +1,25 @@
+---
+import { explicitRoutesForAmbiguousRoute } from '@/lib/routes.js';
+import { LOCALE_NAMES } from "@/i18n/config";
+
+const options = explicitRoutesForAmbiguousRoute(Astro.url.pathname)
+---
+
+<!-- Fallback locale menu for non-JS users: allows manually choosing a preferred locale -->
+
+<noscript>
+  <div class="grid place-items-center h-[80vh]">
+    <div>
+      <p>Choose a language:</p>
+      <ul class="list-disc mt-2 ml-5">
+        {Object.entries(options).map(([locale, route]) => (
+        <li>
+          <a href={route} class="block text-blue-500 hover:underline hover:text-blue-600">
+            { LOCALE_NAMES[locale] }
+          </a>
+        </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</noscript>

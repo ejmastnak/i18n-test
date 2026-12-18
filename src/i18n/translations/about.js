@@ -14,7 +14,7 @@ export default {
     sl: "O nas",
   },
   link: {
-    en: "Link to homepage",
-    sl: "Povezava na glavno stran",
+    en: "Home",
+    sl: "Glavno stran",
   },
 }

@@ -1,14 +1,19 @@
 const routeGroups = {
   home: {
     "/": { type: "ambiguous", canonical: { "en": "/en", "sl": "/sl" } },
-    "/en": { type: "explicit", },
-    "/sl": { type: "explicit", },
+    "/en": { type: "explicit", locale: "en", },
+    "/sl": { type: "explicit", locale: "sl", },
   },
   about: {
-    "/about": { type: "implicit", canonical: "/en/about"  },
-    "/en/about": { type: "explicit", },
-    "/o-nas": { type: 'implicit', canonical: "/sl/o-nas", },
-    "/sl/o-nas": { type: 'explicit', },
+    "/about": { type: "implicit", locale: "en", canonical: "/en/about"  },
+    "/en/about": { type: "explicit", locale: "en", },
+    "/o-nas": { type: 'implicit', locale: "sl", canonical: "/sl/o-nas", },
+    "/sl/o-nas": { type: 'explicit', locale: "sl", },
+  },
+  qr: {
+    "/qr": { type: "ambiguous", canonical: { "en": "/en/qr", "sl": "/sl/qr" } },
+    "/en/qr": { type: "explicit", locale: "en", },
+    "/sl/qr": { type: "explicit", locale: "sl", },
   },
 }
 

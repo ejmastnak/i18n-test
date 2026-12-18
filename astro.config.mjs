@@ -2,11 +2,16 @@
 import { defineConfig } from 'astro/config';
 import { LOCALES, DEFAULT_LOCALE, } from '/src/i18n/config';
 
+import sitemap from "./src/integrations/sitemap.js";
+import redirects from "./src/integrations/redirects.js";
+
 export default defineConfig({
   i18n: {
     locales: LOCALES,
     defaultLocale: DEFAULT_LOCALE,
-    routing: "manual",
+    routing: {
+      prefixDefaultLocale: true,
+    },
   },
   vite: {
     resolve: {
@@ -15,5 +20,10 @@ export default defineConfig({
       },
     },
   },
+  site: "https://i18n-mwe.ejmastnak.com",
+  integrations: [
+    sitemap(),
+    redirects(),
+  ],
 });
 

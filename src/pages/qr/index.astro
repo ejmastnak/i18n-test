@@ -1,0 +1,10 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import LocaleMenu from '@/components/LocaleMenu.astro'
+import { DEFAULT_LOCALE, } from "@/i18n/config"
+import translations from '@/i18n/translations/index.js';
+---
+
+<BaseLayout locale={DEFAULT_LOCALE} head={translations.head} ambiguousLocale={true} >
+  <LocaleMenu />
+</BaseLayout>

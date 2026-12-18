@@ -12,18 +12,22 @@ if (LOCALES.includes(persistedLocale)) {
 
 // No persisted locale found...
 if (!locale) {
-  const browserLocaleRegion = window.navigator.language || window.navigator.userLanguage || DEFAULT_LOCALE
+  const browserLocales = window.navigator.languages || [];
 
-  // e.g. 'en-US' vs 'en'
-  const browserLocale = { locale: browserLocaleRegion, localeNoRegion: browserLocaleRegion.split('-')[0] }
+  // Find highest-preference matching locale
+  for (const browserLocale of browserLocales) {
+    const localeNoRegion = browserLocale.split('-')[0];
 
-  if (LOCALES.includes(browserLocale.locale)) {
-    locale = browserLocale.locale;
-  } else if (LOCALES.includes(browserLocale.localeNoRegion)) {
-    locale = browserLocale.localeNoRegion;
-  } else {
-    locale = DEFAULT_LOCALE;
+    if (LOCALES.includes(browserLocale)) {
+      locale = browserLocale;
+      break;
+    } else if (LOCALES.includes(localeNoRegion)) {
+      locale = localeNoRegion;
+      break;
+    }
   }
+
+  if (!locale) locale = DEFAULT_LOCALE;
 }
 
 // Find and redirect to explicit version of the current ambiguous route
